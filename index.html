@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line  bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albanian Inter Oil sh.a</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ============ HYRJA ============ -->
+  <section class="login-screen" id="loginScreen">
+    <aside class="login-aside">
+      <div>
+        <div class="eyebrow">Sistem furnizimi me vajra</div>
+        <div class="brand-row">
+          <div class="brand-mark">AIO</div>
+          <div>
+            <h1>Albanian Inter Oil sh.a</h1>
+            <p>Marka, produkte, fatura, klientë, raporte dhe fitim. Të gjitha në një panel të vetëm.</p>
+          </div>
+        </div>
+      </div>
+      <div class="fact-grid">
+        <div class="fact"><strong>Marka</strong><span>Krijim, modifikim, fshirje</span></div>
+        <div class="fact"><strong>Fatura</strong><span>Printim A4 dhe ruajtje automatike</span></div>
+        <div class="fact"><strong>Fitimi</strong><span>Sipas datës ose gjithë kohës</span></div>
+      </div>
+    </aside>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <h2>Hyr në sistem</h2>
+        <p>Vendos kredencialet e administratorit për të vazhduar.</p>
+        <form class="form" id="loginForm" novalidate>
+          <div class="field">
+            <label for="username">Emri i përdoruesit</label>
+            <input id="username" name="username" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Fjalëkalimi</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" required />
+              <button type="button" class="icon-btn" id="togglePassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="eyeOpen">
+                  <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="eyeClosed" class="hidden">
+                  <path d="M3 3l18 18" />
+                  <path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-2.7 3.4M6.6 6.8A17 17 0 0 0 2 12s3.6 6 10 6a9.7 9.7 0 0 0 3.4-.6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="button" type="submit" id="loginSubmit">Hyr</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANELI ============ -->
+  <section class="dashboard hidden" id="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-mark small">AIO</div>
+        <div>
+          <strong>Albanian Inter Oil</strong>
+          <span class="mini" id="sessionUser">Erald</span>
+        </div>
+      </div>
+      <nav class="nav" id="navTabs" aria-label="Menuja kryesore"></nav>
+      <button class="logout-btn" id="logoutBtn">Dil</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Markat</h2>
+          <p id="pageSubtitle"></p>
+        </div>
+        <div class="status-pill" id="statusPill"></div>
+      </header>
+      <div class="workspace" id="workspace"></div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
